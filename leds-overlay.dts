@@ -1,0 +1,18 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "overlay-example";
+
+    fragment@0 {
+        target = <&leds>;
+        __overlay__ {
+            status = "okay";
+            led0 {
+                label = "overlay_led0";
+                gpios = <&gpiod 12 0>;
+                default-state = "on";
+            };
+        };
+    };
+};

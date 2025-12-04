@@ -1,0 +1,59 @@
+/dts-v1/;
+/ {
+    compatible = "st,stm32f407", "arm,cortex-m4";
+
+    aliases {
+        serial0 = &usart2;
+    };
+
+    chosen {
+        bootargs = "console=ttyS2,115200";
+    };
+
+    soc {
+        compatible = "simple-bus";
+        #address-cells = <1>;
+        #size-cells = <1>;
+        ranges;
+
+        usart2: uart@40004400 {
+            compatible = "st,stm32-usart";
+            reg = <0x40004400 0x400>;
+            clock-frequency = <42000000>;
+            current-speed = <115200>;
+            status = "okay";
+        };
+
+        gpiod: gpio@40020c00 {
+            compatible = "st,stm32-gpio";
+            reg = <0x40020c00 0x400>;
+            gpio-controller;
+            #gpio-cells = <2>;
+            status = "okay";
+        };
+    };
+
+    leds {
+        compatible = "gpio-leds";
+        led0: user_led0 {
+            label = "led0";
+            gpios = <&gpiod 12 0>; /* GPIOD pin 12 (green) */
+            default-state = "off";
+        };
+        led1: user_led1 {
+            label = "led1";
+            gpios = <&gpiod 13 0>; /* pin 13 (orange) */
+            default-state = "off";
+        };
+        led2: user_led2 {
+            label = "led2";
+            gpios = <&gpiod 14 0>; /* pin 14 (red) */
+            default-state = "off";
+        };
+        led3: user_led3 {
+            label = "led3";
+            gpios = <&gpiod 15 0>; /* pin 15 (blue) */
+            default-state = "off";
+        };
+    };
+};
